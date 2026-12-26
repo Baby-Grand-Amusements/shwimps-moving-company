@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@fontsource/fredoka": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "matter-js": "^0.20.0"
+  },
+  "name": "shwimps-moving-company",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node --check src/world.js && node --check src/physics.js && node --check src/paint.js && node --check src/control.js && npm run build"
+  },
+  "private": true,
+  "description": "An offline cartoon moving game starring Shwimp and Catherine",
+  "license": "MIT",
+  "repository": "github:dills122/shwimps-moving-company"
+}

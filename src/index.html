@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shwimp’s Moving Company</title>
+<style>
+@font-face{font-family:Fredoka;src:url(@@DISPLAY_FONT@@)}
+@font-face{font-family:Nunito;src:url(@@BODY_FONT@@)}
+*{box-sizing:border-box}
+body{background:repeating-linear-gradient(115deg,#0000 0 25px,#97d5ff08 26px 49px),radial-gradient(#438dba,#103755);margin:0;height:100svh;display:grid;place-items:center;overflow:hidden;user-select:none;touch-action:none;font-family:Nunito,sans-serif;color:#253058}
+main{position:relative;width:min(99vw,143svh);aspect-ratio:1536/1060;container-type:inline-size;box-shadow:0 0 0 4px #22314e,0 10px 28px #10244299;border-radius:1.7cqw;overflow:hidden;background:#f2d695}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation}
+button{border:.22em solid #203553;border-radius:1em;background:linear-gradient(#fff398,#ffc741 60%,#ffac27);color:#452920;box-shadow:inset 0 .16em #fff9c9,inset 0 -.2em #d07822,0 .13em #172d57;padding:.48em .8em;line-height:1.1;font-family:Fredoka}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(.13em)}
+button:focus-visible{outline:4px solid white}
+#overlay{position:absolute;inset:0;display:grid;place-items:center;background:#10203b92;font-size:1.72cqw}
+.paper{position:relative;padding:1.2em 1.5em 1.4em;border:.22em solid #322543;border-radius:1.1em;width:27em;max-height:96%;overflow:auto;text-align:center;background:linear-gradient(#fff9da,#ffe7a7);box-shadow:0 0 0 .3em #4797d9,0 0 0 .5em #183866,0 .9em #14274a70,inset 0 .35em #fffdeb}
+h1,h2,p{margin:0}
+h1{font: 1.85em/1 Fredoka;color:#154c89;text-shadow:0 .045em white;margin:.18em 0}
+h2{font:1.12em Fredoka;color:#ab421c}
+p{font-size:.92em;line-height:1.23;margin:.67em 0}
+.eyebrow{font:.83em Fredoka;letter-spacing:.06em;color:#a34730;text-transform:uppercase}
+.blue{background:linear-gradient(#69cafa,#317aca);box-shadow:inset 0 .12em #aeedff,inset 0 -.18em #16478d,0 .12em #182f4a;color:white;text-shadow:0 .085em #214372}
+.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:.55em}
+.tools{justify-content:center;margin-top:.9em}
+.rules{margin:.65em 0;text-align:left;line-height:1.32;font-size:.9em}
+.rules div{padding:.23em 0;border-bottom:2px dashed #d49e5b88}
+.rules b{color:#9d3d22;display:inline-block;min-width:7.7em}
+label.row{font-size:.92em;margin:.55em auto}
+input{width:13em;accent-color:#2171bf}
+.job{display:flex;align-items:center;margin-top:.4em;padding:.32em .55em;text-align:left;gap:.65em;width:100%;border-radius:.75em}
+.job i{width:4.5em;height:2.62em;background-position:center;background-size:cover;border:.13em solid #523922;border-radius:.35em}
+.job span{font-size:1.12em}
+small{display:block;font: .72em Nunito;color:#723a26;margin-top:.14em}
+.mode{display:flex;justify-content:center;gap:.4em;margin:.7em 0}
+.mode button{font-size:.86em}
+.receipt{font-size:.92em;padding:.5em .9em;background:#fffdf2;border:2px dashed #bb8757;text-align:left;line-height:1.4}
+.total{font:1.36em Fredoka;border-top:2px dashed #cc9e78;padding-top:.22em;margin:.23em 0;color:#176945}
+.bad{color:#a13528}
+.photos{display:flex;justify-content:center;gap:.5em;margin:.6em 0}
+.photos div{padding:.3em;background:white;box-shadow:0 2px 6px #401e254d;transform:rotate(-2deg);font: .75em Fredoka;cursor:zoom-in}
+.photos div+div{transform:rotate(2deg)}
+.photos img{display:block;width:13.2em;margin-bottom:.15em}
+#zoom{background:#132039df;position:absolute;inset:0;z-index:3;display:grid;place-items:center;cursor:zoom-out}
+#zoom img{width:96%}
+@media(max-aspect-ratio:1/1){#overlay{position:fixed;font-size:min(3.43vw,2.58svh);z-index:4}.paper{width:26em}main{overflow:visible}canvas{border-radius:2cqw}#rotate{display:block!important;position:absolute;top:106%;width:100%;text-align:center;color:white;font-size:3.7cqw}}
+</style></head>
+<body>
+<main>
+<canvas id="game" width="1536" height="1060" aria-label="Shwimp’s Moving Company. Arrows or WASD to move, Space to grab, Q and E to rotate, Shift to run. P for help."></canvas>
+<div hidden id="rotate">Turn your device sideways for a bigger moving crew.</div>
+<section id="overlay" hidden><div class="paper" role="dialog" aria-modal="true" aria-label="Moving company" id="paper"></div><div hidden id="zoom"></div></section>
+</main>
+<!-- @@NOTICES@@ -->
+<script>@@PHYSICS@@</script>
+<script>
+'use strict'
+const artURLs=@@ARTWORK@@,tune='@@MUSIC@@'
+@@GAME_CODE@@
+</script></body></html>
