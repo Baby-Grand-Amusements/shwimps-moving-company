@@ -193,6 +193,7 @@ function finish() {
   mix()
   for (let i = 0; i < 4; i++) blip(370 + i * 140, 600 + i * 165, 0.32, 0.11 * i)
   receipt({ speed, clean, total, stars, record: !prev || total > prev.total })
+  if (!demo) postInvoice(total)
 }
 function load(o) {
   if (held === o) drop(true)

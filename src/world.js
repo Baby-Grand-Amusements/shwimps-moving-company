@@ -497,6 +497,7 @@ function start(i = 0, smash = false) {
 function go() {
   if (mode === 'ready') {
     mode = 'play'
+    contract = demo ? null : scores.start()
     speakUntil = time + 4
     mix()
   }

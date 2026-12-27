@@ -1,10 +1,47 @@
 let touch = matchMedia('(pointer:coarse)').matches
-function show(title, html) {
-  $('paper').innerHTML = '<div class="eyebrow">Shwimp’s Moving Company</div><h1>' + title + '</h1>' + html
+function show(title, html, ranked = false) {
+  $('paper').classList.toggle('ranked', ranked)
+  $('card').innerHTML = '<div class="eyebrow">Shwimp’s Moving Company</div><h1>' + title + '</h1>' + html
   $('overlay').hidden = false
+  $('overlay').classList.remove('later')
   cancelInput()
   mix()
   $('paper').querySelector('button')?.focus({ preventScroll: true })
+}
+// The shared scoreboards. Offline, a job waits on this device and the game carries on as usual.
+const scores = ShwimpScores.create({ game: 'shwimps-moving-company' }),
+  boards = ['bungalow', 'loft', 'estate', 'arcade', 'observatory']
+let contract,
+  waiting = false
+// The invoice opens complete, so it waits for its scoreboard. Never for long, and offline not at all.
+async function postInvoice(total) {
+  const id = boards[stage],
+    board = document.querySelector('score-board')
+  board.setAttribute('board', id)
+  waiting = true
+  $('overlay').classList.add('later')
+  const posted = contract.finish({ [id]: total })
+  let stop
+  const drawn = new Promise((done) => {
+    let status, rows
+    const check = () => status && rows && done()
+    const options = { period: board.getAttribute('period') ?? 'today', limit: 3 }
+    stop = scores.watch(id, options, () => {
+      rows = true
+      check()
+    })
+    posted.then((result) => {
+      status = result.status
+      if (status === 'posted') rows = false // from before this score. The next ones are on their way.
+      check()
+    })
+  })
+  await Promise.race([drawn, new Promise((done) => setTimeout(done, 800))])
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  stop()
+  waiting = false
+  $('overlay').classList.remove('later')
+  if (mode === 'finish') $('card').querySelector('button').focus({ preventScroll: true })
 }
 function button(id, title, blue = false) {
   return '<button data-act="' + id + '" class="' + (blue ? 'blue' : '') + '">' + title + '</button>'
@@ -134,7 +171,7 @@ function receipt({ speed, clean, total, stars, record }) {
     button('restart', 'Replay', true) +
     button('choose', 'Jobs', true) +
     '</div>'
-  show(demo ? 'Damage report' : 'Final invoice', receiptHTML)
+  show(demo ? 'Damage report' : 'Final invoice', receiptHTML, !demo)
 }
 $('paper').onclick = (e) => {
   const id = e.target.closest('[data-act]')?.dataset.act
@@ -142,7 +179,7 @@ $('paper').onclick = (e) => {
   unlock()
   if (id === 'back' && pausedFrom === 'finish') {
     mode = 'finish'
-    show(demo ? 'Damage report' : 'Final invoice', receiptHTML)
+    show(demo ? 'Damage report' : 'Final invoice', receiptHTML, !demo)
     mix()
     return
   }
@@ -203,6 +240,9 @@ addEventListener('keydown', (e) => {
   }
   if (mode === 'finish' || mode === 'pause' || mode === 'jobs') {
     if (k === 'KeyR' && !e.repeat) start(stage, demo)
+    // Choosing a name or a period leaves nothing focused. Enter still means the next job.
+    if (k === 'Enter' && !e.repeat && mode === 'finish' && !waiting && document.activeElement === document.body)
+      $('card').querySelector('button').click()
     return
   }
   if (![...moves, 'Space', 'KeyR', 'KeyM'].includes(k)) return
@@ -321,7 +361,7 @@ let last = 0,
 function tick(now) {
   const dt = min(0.08, (now - last) / 1000)
   last = now
-  if (mode === 'play' || mode === 'ready') {
+  if (mode === 'play' || mode === 'ready' || waiting) {
     time += dt
     acc += dt
     while (acc >= 1 / 60) {

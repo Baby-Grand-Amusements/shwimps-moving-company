@@ -27,6 +27,7 @@ const inject = {
     'node_modules/matter-js/LICENSE',
     'node_modules/@fontsource/fredoka/LICENSE',
     'node_modules/@fontsource/nunito/LICENSE',
+    'vendor/shwimp-scores.LICENSE.txt',
   ]
     .map(read)
     .join('\n\n')
@@ -34,7 +35,8 @@ const inject = {
   PHYSICS: read('node_modules/matter-js/build/matter.min.js'),
   ARTWORK: JSON.stringify(names.map((n) => data('art/' + n + '.png', 'image/png'))),
   MUSIC: data('art/Pivot.mp3', 'audio/mpeg'),
-  GAME_CODE: source,
+  // Semicolons on both sides, or the lines around it would run into the library.
+  GAME_CODE: ';\n' + read('vendor/shwimp-scores.js') + '\n;\n' + source,
 }
 let page = read('src/index.html')
 for (let [key, val] of Object.entries(inject)) {

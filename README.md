@@ -38,9 +38,20 @@ Tap a numbered picture on the packing list to locate an item or check its value.
 
 In **Demolition Day** each piece smashed earns 100 points. Ram into furniture or fling it into a wall. The job ends when everything is smashed or after 90 seconds. The clock starts with your first action. Best results per house and mode, plus audio preferences, are saved locally when the browser allows it.
 
+## High scores
+
+Every Cozy Contract lands on that house’s public scoreboard for today, this week and all time. It appears beside your invoice. Demolition Day has no scoreboard.
+
+- **A name is optional.** The game asks after your first job, never before you play. Choose **Skip** and the score stays on your device.
+- **Everyone can see your name and scores**, so don’t use your full name. **Change name** beside your invoice also lets you remove all your scores.
+- **One name works in every game** on this site that shares these scoreboards.
+- **The game plays the same without a connection.** Your own bests are always kept on your device. A job that started online and couldn’t be posted is sent the next time you open the game, if that is within a day.
+
+The game contacts `scores.shwimp.dev` when it shows a scoreboard, starts a job or posts a score. If you choose a name, the service stores that name, your best scores, and your jobs from the last 7 days. It also keeps a scrambled fingerprint of your network and browser type for 30 days, to limit spam and to recognize you if you clear your browser. It never stores your network address.
+
 ## Play offline
 
-[Download the single HTML file](https://github.com/dills122/shwimps-moving-company/releases/latest/download/shwimps-moving-company.html) and open it in a desktop browser. The physics engine, images, music and fonts are included. No network connection is required. Saves are local to the browser and separate from the hosted game.
+[Download the single HTML file](https://github.com/dills122/shwimps-moving-company/releases/latest/download/shwimps-moving-company.html) and open it in a desktop browser. The physics engine, images, music and fonts are included. Only the public scoreboards need a connection. Saves are local to the browser and separate from the hosted game.
 
 ## Build from source
 
@@ -58,6 +69,7 @@ Open `dist/index.html` in your browser. The single file can be renamed and share
 - `src/paint.js` draws the scene and toolbox on the HTML canvas.
 - `src/control.js` manages input, the simulation loop, menus and invoices.
 - `src/index.html` contains the page and styles. `build.cjs` embeds the resources.
+- `vendor/` holds a built copy of the scoreboard library, which has its own repository. To update it, run `npm run build` there and copy `dist/shwimp-scores.js`. That repository’s browser tests also play this game.
 
 ## Deployment
 
@@ -69,4 +81,4 @@ The [MIT license](LICENSE) covers the original game code in [src/](src/) and [bu
 
 **Artwork and music are excluded.** The [asset notice](NOTICE.md) covers Shwimp and Catherine, the illustrations, the soundtrack and the screenshot, including embedded copies. To adapt the game, supply your own artwork and music or get permission from their owners.
 
-The illustrated characters use the approved Shwimp designs. **Pivot** is an original instrumental made with Sound. [Matter.js](https://brm.io/matter-js/) uses the MIT license. Fredoka and Nunito use the SIL Open Font License. Their licenses are included in the standalone build.
+The illustrated characters use the approved Shwimp designs. **Pivot** is an original instrumental made with Sound. [Matter.js](https://brm.io/matter-js/) and the scoreboard library, shwimp-scores, use the MIT license. Fredoka and Nunito use the SIL Open Font License. Their licenses are included in the standalone build.

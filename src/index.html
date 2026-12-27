@@ -42,15 +42,28 @@ small{display:block;font: .72em Nunito;color:#723a26;margin-top:.14em}
 .photos div{padding:.3em;background:white;box-shadow:0 2px 6px #401e254d;transform:rotate(-2deg);font: .75em Fredoka;cursor:zoom-in}
 .photos div+div{transform:rotate(2deg)}
 .photos img{display:block;width:13.2em;margin-bottom:.15em}
+/* A finished job shows its scoreboard beside the invoice, or below it on an upright screen. */
+#overlay.later{visibility:hidden}
+#ranks{display:none;align-content:start;gap:.8em}
+.paper.ranked{width:54em;max-width:calc(100% - 2em);display:grid;grid-template-columns:minmax(0,24fr) minmax(0,23fr);gap:1.6em;touch-action:pan-y;overscroll-behavior:contain}
+.ranked #ranks{display:grid}
+score-board,score-entry{--score-font:Nunito,sans-serif;--score-size:max(.92em,14px);--score-text:#253058;--score-muted:#8a4a2c;--score-surface:#fffdf2;--score-line:#d9a877;--score-accent:#1f63ab;--score-on-accent:#fff;--score-radius:.6em;--score-gap:.7em;text-align:left}
+score-board::part(title){font-family:Fredoka;color:#ab421c}
+score-board::part(me){background:#ffeba6}
 #zoom{background:#132039df;position:absolute;inset:0;z-index:3;display:grid;place-items:center;cursor:zoom-out}
 #zoom img{width:96%}
-@media(max-aspect-ratio:1/1){#overlay{position:fixed;font-size:min(3.43vw,2.58svh);z-index:4}.paper{width:26em}main{overflow:visible}canvas{border-radius:2cqw}#rotate{display:block!important;position:absolute;top:106%;width:100%;text-align:center;color:white;font-size:3.7cqw}}
+@media(max-aspect-ratio:1/1){#overlay{position:fixed;font-size:min(3.43vw,2.58svh);z-index:4}.paper,.paper.ranked{width:26em}.paper.ranked{grid-template-columns:minmax(0,1fr);gap:1em}/* As tall as with the name form open, so the invoice keeps still when that closes. */.ranked #ranks{min-height:max(25em,360px)}main{overflow:visible}canvas{border-radius:2cqw}#rotate{display:block!important;position:absolute;top:106%;width:100%;text-align:center;color:white;font-size:3.7cqw}}
+/* Phones on their side: the scoreboard keeps a readable width, using the room beside the game.
+   It scrolls. The invoice and its buttons stay put. */
+@media(max-height:530px) and (min-aspect-ratio:1/1){#overlay{position:fixed}.paper.ranked{width:calc(29em + 300px);max-width:calc(100% - 1.5em);height:96%;grid-template-columns:minmax(0,1fr) 300px}.ranked #card{position:sticky;top:0;align-self:start}}
+/* Phones zoom in on anything smaller when it is tapped. */
+@media(pointer:coarse){score-entry::part(input){font-size:16px}}
 </style></head>
 <body>
 <main>
 <canvas id="game" width="1536" height="1060" aria-label="Shwimp’s Moving Company. Arrows or WASD to move, Space to grab, Q and E to rotate, Shift to run. P for help."></canvas>
 <div hidden id="rotate">Turn your device sideways for a bigger moving crew.</div>
-<section id="overlay" hidden><div class="paper" role="dialog" aria-modal="true" aria-label="Moving company" id="paper"></div><div hidden id="zoom"></div></section>
+<section id="overlay" hidden><div class="paper" role="dialog" aria-modal="true" aria-label="Moving company" id="paper"><div id="card"></div><div id="ranks"><score-entry game="shwimps-moving-company"></score-entry><score-board game="shwimps-moving-company" board="bungalow" rows="3"></score-board></div></div><div hidden id="zoom"></div></section>
 </main>
 <!-- @@NOTICES@@ -->
 <script>@@PHYSICS@@</script>
