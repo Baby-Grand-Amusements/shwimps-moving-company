@@ -24,7 +24,7 @@ async function postInvoice(total) {
   let stop
   const drawn = new Promise((done) => {
     let status, rows
-    const check = () => status && rows && done()
+    const check = () => (status === 'local' || (status && rows)) && done()
     const options = { period: board.getAttribute('period') ?? 'today', limit: 3 }
     stop = scores.watch(id, options, () => {
       rows = true
@@ -241,7 +241,14 @@ addEventListener('keydown', (e) => {
   if (mode === 'finish' || mode === 'pause' || mode === 'jobs') {
     if (k === 'KeyR' && !e.repeat) start(stage, demo)
     // Choosing a name or a period leaves nothing focused. Enter still means the next job.
-    if (k === 'Enter' && !e.repeat && mode === 'finish' && !waiting && document.activeElement === document.body)
+    if (
+      k === 'Enter' &&
+      !e.repeat &&
+      mode === 'finish' &&
+      !waiting &&
+      $('zoom').hidden &&
+      document.activeElement === document.body
+    )
       $('card').querySelector('button').click()
     return
   }
