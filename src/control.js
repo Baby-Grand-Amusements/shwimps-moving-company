@@ -20,6 +20,7 @@ async function postInvoice(total) {
   board.setAttribute('board', id)
   waiting = true
   $('overlay').classList.add('later')
+  document.activeElement.blur() // or a key could press the first button unseen
   const posted = contract.finish({ [id]: total })
   let stop
   const drawn = new Promise((done) => {
