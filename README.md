@@ -1,10 +1,10 @@
 # Shwimp’s Moving Company
 
-**[Play in your browser](https://dills122.github.io/shwimps-moving-company/)** · [Download for offline play](https://github.com/dills122/shwimps-moving-company/releases/latest/download/shwimps-moving-company.html) · [Deployment status](https://github.com/dills122/shwimps-moving-company/actions/workflows/pages.yml)
+**[Play in your browser](https://baby-grand-amusements.github.io/shwimps-moving-company/)** · [Download for offline play](https://github.com/dills122/shwimps-moving-company/releases/latest/download/shwimps-moving-company.html) · [Deployment status](https://github.com/dills122/shwimps-moving-company/actions/workflows/pages.yml)
 
 Shwimp has a truck. Catherine has a calculator. Somehow they’re in business.
 
-[![Shwimp about to move the banana sofa in Beans’ Arcade, with a fragile piggy bank on the load list](docs/gameplay.png)](https://dills122.github.io/shwimps-moving-company/)
+[![Shwimp about to move the banana sofa in Beans’ Arcade, with a fragile piggy bank on the load list](docs/gameplay.png)](https://baby-grand-amusements.github.io/shwimps-moving-company/)
 
 ## Your first move
 
